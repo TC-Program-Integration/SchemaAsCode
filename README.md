@@ -5,6 +5,8 @@ relationships and keys** from the `dist/schema.json` a project's TypeScript sche
 (Power Platform starter: `schema/*.ts`, `pnpm build`). Nobody edits XML; the solution exported
 afterwards carries the result to test and prod. Version 0.5.1 (plus CLI workflow on `main`).
 
+**Documentation**: [Schema as Code documentation](https://tc-program-integration.github.io/docs/tools/plugins/schema-as-code/)
+
 ## How to work
 A 4-step guided flow walks through the work (**Get schema → Check → Review → Update**), with the **Theme** toggle (5 themes + Follow Windows), environment chip, **Help** (`F1`), and **More** (`Allow deletes here`, `Reload from repo and org (F5)`, `Publish again`, `Forget environment answers...`, `Theme`) at the top and **Back** / primary action at the bottom.
 1. In the repository: edit `schema/`, then `pnpm build` (or `pnpm schema:build`).
