@@ -1,0 +1,202 @@
+{
+  "format": "schema-as-code",
+  "formatVersion": 1,
+  "generatedBy": "power-platform-starter 1.5.7",
+  "project": {
+    "key": "demo",
+    "id": "11111111-2222-4333-8444-555555555555"
+  },
+  "publisher": {
+    "uniqueName": "MyPublisher",
+    "prefix": "pidev",
+    "optionPrefix": 10000
+  },
+  "solution": {
+    "uniqueName": "MyProjectTables",
+    "display": {
+      "1033": "MyProjectTables",
+      "1036": "MyProjectTables"
+    }
+  },
+  "languages": [1033, 1036],
+  "existing": {
+    "tables": [
+      {
+        "logicalName": "contact",
+        "primaryId": "contactid",
+        "entitySetName": "contacts"
+      }
+    ],
+    "choices": []
+  },
+  "choices": [],
+  "tables": [
+    {
+      "schemaName": "pidev_CallbackRequest",
+      "logicalName": "pidev_callbackrequest",
+      "entitySetName": "pidev_callbackrequests",
+      "primaryId": "pidev_callbackrequestid",
+      "display": {
+        "1033": "Callback request",
+        "1036": "Demande de rappel"
+      },
+      "plural": {
+        "1033": "Callback requests",
+        "1036": "Demandes de rappel"
+      },
+      "description": {
+        "1033": "A request to be called back",
+        "1036": "Une demande d'être rappelé"
+      },
+      "ownership": "user",
+      "audit": true,
+      "notes": false,
+      "activities": false,
+      "quickCreate": true,
+      "changeTracking": false,
+      "duplicateDetection": false,
+      "primary": {
+        "schemaName": "pidev_Topic",
+        "logicalName": "pidev_topic",
+        "display": {
+          "1033": "Topic",
+          "1036": "Sujet"
+        },
+        "description": {
+          "1033": "What the call is about",
+          "1036": "L'objet de l'appel"
+        },
+        "required": "required",
+        "audit": true,
+        "searchable": true,
+        "type": "text",
+        "maxLength": 100,
+        "format": "text"
+      },
+      "columns": [
+        {
+          "schemaName": "pidev_Notes",
+          "logicalName": "pidev_notes",
+          "display": {
+            "1033": "Notes",
+            "1036": "Notes"
+          },
+          "description": {
+            "1033": "What the caller said",
+            "1036": "Ce que la personne a dit"
+          },
+          "required": "none",
+          "audit": true,
+          "searchable": true,
+          "type": "memo",
+          "maxLength": 500
+        },
+        {
+          "schemaName": "pidev_Phone",
+          "logicalName": "pidev_phone",
+          "display": {
+            "1033": "Phone",
+            "1036": "Téléphone"
+          },
+          "description": {
+            "1033": "Number to call",
+            "1036": "Numéro à appeler"
+          },
+          "required": "none",
+          "audit": true,
+          "searchable": true,
+          "type": "text",
+          "maxLength": 50,
+          "format": "phone"
+        },
+        {
+          "schemaName": "pidev_PreferredDate",
+          "logicalName": "pidev_preferreddate",
+          "display": {
+            "1033": "Preferred date",
+            "1036": "Date souhaitée"
+          },
+          "description": {
+            "1033": "When to call back",
+            "1036": "Quand rappeler"
+          },
+          "required": "none",
+          "audit": true,
+          "searchable": true,
+          "type": "date",
+          "behavior": "dateOnly",
+          "format": "date"
+        },
+        {
+          "schemaName": "pidev_Priority",
+          "logicalName": "pidev_priority",
+          "display": {
+            "1033": "Priority",
+            "1036": "Priorité"
+          },
+          "description": {
+            "1033": "How soon to call back",
+            "1036": "Dans quel délai rappeler"
+          },
+          "required": "none",
+          "audit": true,
+          "searchable": true,
+          "type": "choice",
+          "choice": {
+            "local": {
+              "options": [
+                {
+                  "value": 0,
+                  "label": {
+                    "1033": "Low",
+                    "1036": "Basse"
+                  }
+                },
+                {
+                  "value": 1,
+                  "label": {
+                    "1033": "Normal",
+                    "1036": "Normale"
+                  }
+                },
+                {
+                  "value": 2,
+                  "label": {
+                    "1033": "Urgent",
+                    "1036": "Urgente"
+                  }
+                }
+              ]
+            }
+          },
+          "default": 1
+        }
+      ],
+      "keys": []
+    }
+  ],
+  "relationships": [
+    {
+      "kind": "oneToMany",
+      "schemaName": "pidev_contact_callbackrequest_contact",
+      "referenced": "contact",
+      "referencing": "pidev_callbackrequest",
+      "lookup": {
+        "schemaName": "pidev_Contact",
+        "logicalName": "pidev_contact",
+        "display": {
+          "1033": "Contact",
+          "1036": "Contact"
+        },
+        "description": {
+          "1033": "Who to call back",
+          "1036": "Qui rappeler"
+        },
+        "required": "none",
+        "audit": true,
+        "searchable": true
+      },
+      "cascade": "removeLink"
+    }
+  ]
+}

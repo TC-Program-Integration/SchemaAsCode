@@ -1,0 +1,777 @@
+{
+  "format": "schema-as-code",
+  "formatVersion": 1,
+  "generatedBy": "test",
+  "project": {
+    "key": "fulltest",
+    "id": "6f1c2a4e-9b3d-4c7a-8e21-5d0f3b9a7c11"
+  },
+  "publisher": {
+    "uniqueName": "FullTestPublisher",
+    "prefix": "ft",
+    "optionPrefix": 12345
+  },
+  "solution": {
+    "uniqueName": "FullTest",
+    "display": {
+      "1033": "Full test",
+      "1036": "Test complet"
+    }
+  },
+  "languages": [1033, 1036],
+  "existing": {
+    "tables": [
+      {
+        "logicalName": "systemuser",
+        "primaryId": "systemuserid",
+        "entitySetName": "systemusers"
+      }
+    ],
+    "choices": ["ft_region"]
+  },
+  "choices": [
+    {
+      "schemaName": "ft_Level",
+      "logicalName": "ft_level",
+      "display": {
+        "1033": "Level",
+        "1036": "Niveau"
+      },
+      "description": {
+        "1033": "Qualification level",
+        "1036": "Niveau de qualification"
+      },
+      "options": [
+        {
+          "value": 123450000,
+          "label": {
+            "1033": "Level A",
+            "1036": "Niveau A"
+          }
+        },
+        {
+          "value": 123450001,
+          "label": {
+            "1033": "Level B",
+            "1036": "Niveau B"
+          }
+        },
+        {
+          "value": 123450003,
+          "label": {
+            "1033": "Level D",
+            "1036": "Niveau D"
+          },
+          "description": {
+            "1033": "Full flight",
+            "1036": "Vol complet"
+          }
+        }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "schemaName": "ft_Finding",
+      "logicalName": "ft_finding",
+      "entitySetName": "ft_findings",
+      "primaryId": "ft_findingid",
+      "display": {
+        "1033": "Finding",
+        "1036": "Constatation"
+      },
+      "plural": {
+        "1033": "Findings",
+        "1036": "Constatations"
+      },
+      "description": {
+        "1033": "A finding of an evaluation",
+        "1036": "Une constatation d'une évaluation"
+      },
+      "ownership": "user",
+      "audit": true,
+      "notes": false,
+      "activities": false,
+      "quickCreate": false,
+      "changeTracking": false,
+      "duplicateDetection": false,
+      "primary": {
+        "schemaName": "ft_Title",
+        "logicalName": "ft_title",
+        "display": {
+          "1033": "Title",
+          "1036": "Titre"
+        },
+        "description": {
+          "1033": "Short title",
+          "1036": "Titre court"
+        },
+        "required": "none",
+        "audit": true,
+        "searchable": true,
+        "type": "text",
+        "maxLength": 100,
+        "format": "text"
+      },
+      "columns": [],
+      "keys": []
+    },
+    {
+      "schemaName": "ft_Request",
+      "logicalName": "ft_request",
+      "entitySetName": "ft_requestlist",
+      "primaryId": "ft_requestid",
+      "display": {
+        "1033": "Request",
+        "1036": "Demande"
+      },
+      "plural": {
+        "1033": "Requests",
+        "1036": "Demandes"
+      },
+      "description": {
+        "1033": "An evaluation request",
+        "1036": "Une demande d'évaluation"
+      },
+      "ownership": "user",
+      "audit": true,
+      "notes": false,
+      "activities": true,
+      "quickCreate": true,
+      "changeTracking": false,
+      "duplicateDetection": false,
+      "primary": {
+        "schemaName": "ft_Number",
+        "logicalName": "ft_number",
+        "display": {
+          "1033": "Number",
+          "1036": "Numéro"
+        },
+        "description": {
+          "1033": "Number of the request",
+          "1036": "Numéro de la demande"
+        },
+        "required": "none",
+        "audit": true,
+        "searchable": true,
+        "type": "text",
+        "maxLength": 100,
+        "format": "text",
+        "autonumber": "REQ-{SEQNUM:5}"
+      },
+      "columns": [
+        {
+          "schemaName": "ft_ContactEmail",
+          "logicalName": "ft_contactemail",
+          "display": {
+            "1033": "Contact email",
+            "1036": "Courriel du contact"
+          },
+          "description": {
+            "1033": "Contact email of the request",
+            "1036": "Courriel du contact de la demande"
+          },
+          "required": "none",
+          "audit": true,
+          "searchable": true,
+          "type": "text",
+          "maxLength": 200,
+          "format": "email"
+        },
+        {
+          "schemaName": "ft_Counter",
+          "logicalName": "ft_counter",
+          "display": {
+            "1033": "Counter",
+            "1036": "Compteur"
+          },
+          "description": {
+            "1033": "Counter of the request",
+            "1036": "Compteur de la demande"
+          },
+          "required": "none",
+          "audit": true,
+          "searchable": true,
+          "type": "bigNumber"
+        },
+        {
+          "schemaName": "ft_Details",
+          "logicalName": "ft_details",
+          "display": {
+            "1033": "Details",
+            "1036": "Détails"
+          },
+          "description": {
+            "1033": "Details of the request",
+            "1036": "Détails de la demande"
+          },
+          "required": "none",
+          "audit": true,
+          "searchable": true,
+          "type": "memo",
+          "maxLength": 2000
+        },
+        {
+          "schemaName": "ft_DueDate",
+          "logicalName": "ft_duedate",
+          "display": {
+            "1033": "Due date",
+            "1036": "Date d'échéance"
+          },
+          "description": {
+            "1033": "Due date of the request",
+            "1036": "Date d'échéance de la demande"
+          },
+          "required": "none",
+          "audit": true,
+          "searchable": true,
+          "type": "date",
+          "behavior": "dateOnly",
+          "format": "date"
+        },
+        {
+          "schemaName": "ft_Fee",
+          "logicalName": "ft_fee",
+          "display": {
+            "1033": "Fee",
+            "1036": "Frais"
+          },
+          "description": {
+            "1033": "Fee of the request",
+            "1036": "Frais de la demande"
+          },
+          "required": "none",
+          "audit": true,
+          "searchable": true,
+          "type": "money",
+          "precision": 2
+        },
+        {
+          "schemaName": "ft_Hours",
+          "logicalName": "ft_hours",
+          "display": {
+            "1033": "Hours",
+            "1036": "Heures"
+          },
+          "description": {
+            "1033": "Hours of the request",
+            "1036": "Heures de la demande"
+          },
+          "required": "none",
+          "audit": true,
+          "searchable": true,
+          "type": "decimal",
+          "min": 0,
+          "max": 1000,
+          "precision": 1
+        },
+        {
+          "schemaName": "ft_Kind",
+          "logicalName": "ft_kind",
+          "display": {
+            "1033": "Kind",
+            "1036": "Genre"
+          },
+          "description": {
+            "1033": "Kind of the request",
+            "1036": "Genre de la demande"
+          },
+          "required": "none",
+          "audit": true,
+          "searchable": true,
+          "type": "choice",
+          "choice": {
+            "local": {
+              "options": [
+                {
+                  "value": 123450000,
+                  "label": {
+                    "1033": "New",
+                    "1036": "Nouveau"
+                  }
+                },
+                {
+                  "value": 123450001,
+                  "label": {
+                    "1033": "Update",
+                    "1036": "Mise à jour"
+                  }
+                }
+              ]
+            }
+          },
+          "default": 123450000
+        },
+        {
+          "schemaName": "ft_Levels",
+          "logicalName": "ft_levels",
+          "display": {
+            "1033": "Levels",
+            "1036": "Niveaux"
+          },
+          "description": {
+            "1033": "Levels of the request",
+            "1036": "Niveaux de la demande"
+          },
+          "required": "none",
+          "audit": true,
+          "searchable": true,
+          "type": "multiChoice",
+          "choice": {
+            "global": "ft_level"
+          }
+        },
+        {
+          "schemaName": "ft_Priority",
+          "logicalName": "ft_priority",
+          "display": {
+            "1033": "Priority",
+            "1036": "Priorité"
+          },
+          "description": {
+            "1033": "Priority of the request",
+            "1036": "Priorité de la demande"
+          },
+          "required": "none",
+          "audit": true,
+          "searchable": true,
+          "type": "choice",
+          "choice": {
+            "local": {
+              "options": [
+                {
+                  "value": 0,
+                  "label": {
+                    "1033": "Low",
+                    "1036": "Basse"
+                  }
+                },
+                {
+                  "value": 5,
+                  "label": {
+                    "1033": "High",
+                    "1036": "Haute"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "schemaName": "ft_Ratio",
+          "logicalName": "ft_ratio",
+          "display": {
+            "1033": "Ratio",
+            "1036": "Ratio"
+          },
+          "description": {
+            "1033": "Ratio of the request",
+            "1036": "Ratio de la demande"
+          },
+          "required": "none",
+          "audit": true,
+          "searchable": true,
+          "type": "float",
+          "precision": 2
+        },
+        {
+          "schemaName": "ft_Region",
+          "logicalName": "ft_region",
+          "display": {
+            "1033": "Region",
+            "1036": "Région"
+          },
+          "description": {
+            "1033": "Region of the request",
+            "1036": "Région de la demande"
+          },
+          "required": "none",
+          "audit": true,
+          "searchable": true,
+          "type": "choice",
+          "choice": {
+            "global": "ft_region"
+          }
+        },
+        {
+          "schemaName": "ft_SeenOn",
+          "logicalName": "ft_seenon",
+          "display": {
+            "1033": "Seen on",
+            "1036": "Vue le"
+          },
+          "description": {
+            "1033": "Seen on of the request",
+            "1036": "Vue le de la demande"
+          },
+          "required": "none",
+          "audit": true,
+          "searchable": true,
+          "type": "date",
+          "behavior": "userLocal",
+          "format": "dateTime"
+        },
+        {
+          "schemaName": "ft_SlaDocument",
+          "logicalName": "ft_sladocument",
+          "display": {
+            "1033": "SLA document",
+            "1036": "Document d'entente"
+          },
+          "description": {
+            "1033": "SLA document of the request",
+            "1036": "Document d'entente de la demande"
+          },
+          "required": "none",
+          "audit": true,
+          "searchable": false,
+          "type": "file",
+          "maxSizeKb": 4096
+        },
+        {
+          "schemaName": "ft_Urgent",
+          "logicalName": "ft_urgent",
+          "display": {
+            "1033": "Urgent",
+            "1036": "Urgente"
+          },
+          "description": {
+            "1033": "Urgent of the request",
+            "1036": "Urgente de la demande"
+          },
+          "required": "none",
+          "audit": true,
+          "searchable": true,
+          "type": "yesNo",
+          "yes": {
+            "1033": "Yes",
+            "1036": "Oui"
+          },
+          "no": {
+            "1033": "No",
+            "1036": "Non"
+          },
+          "default": true
+        }
+      ],
+      "status": {
+        "active": [
+          {
+            "value": 123450000,
+            "label": {
+              "1033": "Draft",
+              "1036": "Brouillon"
+            }
+          },
+          {
+            "value": 123450001,
+            "label": {
+              "1033": "In review",
+              "1036": "En révision"
+            }
+          }
+        ],
+        "inactive": [
+          {
+            "value": 123450002,
+            "label": {
+              "1033": "Certified",
+              "1036": "Certifié"
+            }
+          }
+        ],
+        "stateLabels": {
+          "0": {
+            "1033": "Open",
+            "1036": "Ouverte"
+          }
+        }
+      },
+      "keys": [
+        {
+          "schemaName": "ft_Request_number",
+          "display": {
+            "1033": "Number",
+            "1036": "Numéro"
+          },
+          "columns": ["ft_number", "ft_simulatorid"]
+        }
+      ]
+    },
+    {
+      "schemaName": "ft_Simulator",
+      "logicalName": "ft_simulator",
+      "entitySetName": "ft_simulators",
+      "primaryId": "ft_simulatorid",
+      "display": {
+        "1033": "Simulator",
+        "1036": "Simulateur"
+      },
+      "plural": {
+        "1033": "Simulators",
+        "1036": "Simulateurs"
+      },
+      "description": {
+        "1033": "A flight simulator",
+        "1036": "Un simulateur de vol"
+      },
+      "ownership": "organization",
+      "audit": true,
+      "notes": true,
+      "activities": false,
+      "quickCreate": true,
+      "changeTracking": false,
+      "duplicateDetection": false,
+      "primary": {
+        "schemaName": "ft_RegId",
+        "logicalName": "ft_regid",
+        "display": {
+          "1033": "Registration ID",
+          "1036": "ID d'immatriculation"
+        },
+        "description": {
+          "1033": "Registration number",
+          "1036": "Numéro d'immatriculation"
+        },
+        "required": "required",
+        "audit": true,
+        "searchable": true,
+        "type": "text",
+        "maxLength": 20,
+        "format": "text"
+      },
+      "columns": [
+        {
+          "schemaName": "ft_Picture",
+          "logicalName": "ft_picture",
+          "display": {
+            "1033": "Picture",
+            "1036": "Photo"
+          },
+          "description": {
+            "1033": "Photo of the simulator",
+            "1036": "Photo du simulateur"
+          },
+          "required": "none",
+          "audit": true,
+          "searchable": false,
+          "type": "image",
+          "maxSizeKb": 10240,
+          "primaryImage": true
+        },
+        {
+          "schemaName": "ft_Seats",
+          "logicalName": "ft_seats",
+          "display": {
+            "1033": "Seats",
+            "1036": "Sièges"
+          },
+          "description": {
+            "1033": "Seats in the cockpit",
+            "1036": "Sièges dans le poste de pilotage"
+          },
+          "required": "none",
+          "audit": true,
+          "searchable": true,
+          "type": "wholeNumber",
+          "min": 1,
+          "max": 8
+        }
+      ],
+      "keys": [
+        {
+          "schemaName": "ft_Simulator_regId",
+          "display": {
+            "1033": "Registration ID",
+            "1036": "ID d'immatriculation"
+          },
+          "columns": ["ft_regid"]
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "kind": "customer",
+      "schemaName": "ft_ClientId",
+      "referencing": "ft_request",
+      "lookup": {
+        "schemaName": "ft_ClientId",
+        "logicalName": "ft_clientid",
+        "display": {
+          "1033": "Client",
+          "1036": "Client"
+        },
+        "description": {
+          "1033": "Client of the request",
+          "1036": "Client de la demande"
+        },
+        "required": "none",
+        "audit": true,
+        "searchable": true
+      },
+      "relationships": {
+        "account": "ft_request_clientid_account",
+        "contact": "ft_request_clientid_contact"
+      }
+    },
+    {
+      "kind": "oneToMany",
+      "schemaName": "ft_finding_request_findingid",
+      "referenced": "ft_finding",
+      "referencing": "ft_request",
+      "lookup": {
+        "schemaName": "ft_FindingId",
+        "logicalName": "ft_findingid",
+        "display": {
+          "1033": "Finding",
+          "1036": "Constatation"
+        },
+        "description": {
+          "1033": "Finding of the request",
+          "1036": "Constatation de la demande"
+        },
+        "required": "none",
+        "audit": true,
+        "searchable": true
+      },
+      "cascade": "removeLink"
+    },
+    {
+      "kind": "oneToMany",
+      "schemaName": "ft_request_findings",
+      "referenced": "ft_request",
+      "referencing": "ft_finding",
+      "lookup": {
+        "schemaName": "ft_RequestId",
+        "logicalName": "ft_requestid",
+        "display": {
+          "1033": "Request",
+          "1036": "Demande"
+        },
+        "description": {
+          "1033": "The request it belongs to",
+          "1036": "La demande à laquelle elle appartient"
+        },
+        "required": "none",
+        "audit": true,
+        "searchable": true
+      },
+      "cascade": "parental",
+      "menu": {
+        "1033": "Findings",
+        "1036": "Constatations"
+      }
+    },
+    {
+      "kind": "manyToMany",
+      "schemaName": "ft_request_inspector",
+      "intersect": "ft_request_inspector",
+      "tableA": "ft_request",
+      "tableB": "systemuser",
+      "menuA": {
+        "1033": "Inspectors",
+        "1036": "Inspecteurs"
+      },
+      "menuB": {
+        "1033": "Requests",
+        "1036": "Demandes"
+      }
+    },
+    {
+      "kind": "oneToMany",
+      "schemaName": "ft_simulator_finding_simulatorid",
+      "referenced": "ft_simulator",
+      "referencing": "ft_finding",
+      "lookup": {
+        "schemaName": "ft_SimulatorId",
+        "logicalName": "ft_simulatorid",
+        "display": {
+          "1033": "Simulator",
+          "1036": "Simulateur"
+        },
+        "description": {
+          "1033": "The simulator concerned",
+          "1036": "Le simulateur concerné"
+        },
+        "required": "none",
+        "audit": true,
+        "searchable": true
+      },
+      "cascade": "removeLink"
+    },
+    {
+      "kind": "oneToMany",
+      "schemaName": "ft_simulator_request_simulatorid",
+      "referenced": "ft_simulator",
+      "referencing": "ft_request",
+      "lookup": {
+        "schemaName": "ft_SimulatorId",
+        "logicalName": "ft_simulatorid",
+        "display": {
+          "1033": "Simulator",
+          "1036": "Simulateur"
+        },
+        "description": {
+          "1033": "Simulator of the request",
+          "1036": "Simulateur de la demande"
+        },
+        "required": "none",
+        "audit": true,
+        "searchable": true
+      },
+      "cascade": "restrict"
+    },
+    {
+      "kind": "oneToMany",
+      "schemaName": "ft_simulator_simulator_replacesid",
+      "referenced": "ft_simulator",
+      "referencing": "ft_simulator",
+      "lookup": {
+        "schemaName": "ft_ReplacesId",
+        "logicalName": "ft_replacesid",
+        "display": {
+          "1033": "Replaces",
+          "1036": "Remplace"
+        },
+        "description": {
+          "1033": "The simulator this one replaces",
+          "1036": "Le simulateur que celui-ci remplace"
+        },
+        "required": "none",
+        "audit": true,
+        "searchable": true
+      },
+      "cascade": "removeLink"
+    },
+    {
+      "kind": "manyToMany",
+      "schemaName": "ft_simulator_twin",
+      "intersect": "ft_simulator_twin",
+      "tableA": "ft_simulator",
+      "tableB": "ft_simulator"
+    },
+    {
+      "kind": "oneToMany",
+      "schemaName": "ft_systemuser_request_inspectorid",
+      "referenced": "systemuser",
+      "referencing": "ft_request",
+      "lookup": {
+        "schemaName": "ft_InspectorId",
+        "logicalName": "ft_inspectorid",
+        "display": {
+          "1033": "Inspector",
+          "1036": "Inspecteur"
+        },
+        "description": {
+          "1033": "Inspector of the request",
+          "1036": "Inspecteur de la demande"
+        },
+        "required": "none",
+        "audit": true,
+        "searchable": true
+      },
+      "cascade": "removeLink"
+    }
+  ]
+}

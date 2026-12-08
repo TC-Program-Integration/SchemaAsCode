@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>TCProgramIntegration.SchemaAsCode</id>
+    <version>$version$</version>
+    <title>Schema as Code</title>
+    <authors>Schema as Code contributors</authors>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <license type="expression">MIT</license>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/TC-Program-Integration/SchemaAsCode</projectUrl>
+    <repository type="git" url="https://github.com/TC-Program-Integration/SchemaAsCode.git" />
+    <description>Create and update Dataverse tables, columns, choices, status reasons, relationships, and keys from dist/schema.json safely in dev/test.</description>
+    <tags>XrmToolBox Plugin Dataverse Schema SchemaAsCode Metadata</tags>
+    <dependencies>
+      <dependency id="XrmToolBox" version="1.2025.10.74" />
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="bin\$configuration$\net48\SchemaAsCode.dll" target="lib\net48\Plugins" />
+    <file src="..\..\README.md" target="README.md" />
+    <file src="..\..\LICENSE" target="LICENSE" />
+  </files>
+</package>

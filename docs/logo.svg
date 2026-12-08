@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <!-- Schema as Code: a table grid wrapped in code braces, on the family blue tile -->
+  <rect x="0" y="0" width="80" height="80" rx="16" ry="16" fill="#0F6CBD"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 20 Q14 20 14 28 L14 36 Q14 40 8 40 Q14 40 14 44 L14 52 Q14 60 22 60"/>
+    <path d="M58 20 Q66 20 66 28 L66 36 Q66 40 72 40 Q66 40 66 44 L66 52 Q66 60 58 60"/>
+    <rect x="26" y="24" width="28" height="32"/>
+    <path d="M26 40 H54 M40 32 V56"/>
+  </g>
+  <rect x="26" y="24" width="28" height="8" fill="#FFFFFF"/>
+</svg>
