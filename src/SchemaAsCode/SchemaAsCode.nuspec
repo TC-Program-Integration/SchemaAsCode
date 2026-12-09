@@ -4,7 +4,7 @@
     <id>TCProgramIntegration.SchemaAsCode</id>
     <version>$version$</version>
     <title>Schema as Code</title>
-    <authors>Schema as Code contributors</authors>
+    <authors>Mohammed Elhasnaoui</authors>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <license type="expression">MIT</license>
     <readme>README.md</readme>

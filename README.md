@@ -3,7 +3,7 @@
 An XrmToolBox plugin that creates and updates Dataverse **tables, columns, choices, status reasons,
 relationships and keys** from the `dist/schema.json` a project's TypeScript schema builds
 (Power Platform starter: `schema/*.ts`, `pnpm build`). Nobody edits XML; the solution exported
-afterwards carries the result to test and prod. Version 0.5.1 (plus CLI workflow on `main`).
+afterwards carries the result to test and prod. Version 0.5.2.
 
 **Documentation**: [Schema as Code documentation](https://tc-program-integration.github.io/docs/tools/plugins/schema-as-code/)
 
@@ -59,7 +59,8 @@ Supports `--json` output and `--non-interactive` fail-closed safety guards (exit
 
 ## What's new
 
-### On `main` (CLI workflow)
+### 0.5.2
+- **Plugin metadata**: set plugin author to Mohammed Elhasnaoui.
 - **CLI workflow (`xtb run schema-as-code`)**: `validate`, `scan`, and `push` commands, interactive CLI session, `--json` output, and 7 CLI checks (`tools/checks/CliWorkflowChecks.cs`).
 
 ### 0.5.1

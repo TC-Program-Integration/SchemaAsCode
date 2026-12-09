@@ -10,8 +10,9 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
     <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
-    <Version>0.5.1</Version>
-    <Company>Schema as Code contributors</Company>
+    <Version>0.5.2</Version>
+    <Company>Mohammed Elhasnaoui</Company>
+    <Authors>Mohammed Elhasnaoui</Authors>
     <Product>Schema as Code</Product>
     <Description>Create and update Dataverse tables, columns, choices, relationships and keys from the dist/schema.json a TypeScript schema builds, in a development environment.</Description>
     <ImplicitUsings>disable</ImplicitUsings>
