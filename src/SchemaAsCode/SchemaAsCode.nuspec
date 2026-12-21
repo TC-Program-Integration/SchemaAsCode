@@ -15,7 +15,7 @@
     <repository type="git" url="https://github.com/TC-Program-Integration/SchemaAsCode.git" />
     <summary>Sync Dataverse tables, columns, choices, status reasons, relationships, and alternate keys from dist/schema.json.</summary>
     <description>Create and update Dataverse tables, columns, choices, status reasons, relationships, and keys from dist/schema.json safely in dev/test.</description>
-    <releaseNotes>v0.5.3: Packaged for NuGet.org and XrmToolBox Tool Library with embedded icon and metadata; includes GUI + xtb CLI workflow. See https://github.com/TC-Program-Integration/SchemaAsCode/releases</releaseNotes>
+    <releaseNotes>v0.5.4 Reduce repeated layout work and reuse grouped schema rows during review and filtering.</releaseNotes>
     <copyright>Copyright (c) 2026 Schema as Code contributors</copyright>
     <tags>XrmToolBox Plugin Dataverse Schema SchemaAsCode Metadata</tags>
     <dependencies>

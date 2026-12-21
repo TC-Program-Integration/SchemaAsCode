@@ -59,37 +59,26 @@ namespace SchemaAsCode
             // Force native handle creation while filling=true so WinForms does not fire ItemChecked after load
             _ = lv.Handle;
             var deletesAllowed = DeletesAllowedHere;
-            lv.BeginUpdate();
-            lv.Items.Clear();
-            lv.Groups.Clear();
-            foreach (var group in filtered.GroupBy(c => c.Table ?? string.Empty))
+            try
             {
-                var header = new ListViewGroup(group.Key.Length == 0 ? "Solution, choices and many-to-many" : group.Key);
-                lv.Groups.Add(header);
-                foreach (var change in group)
+                using (var update = new XrmTools.UI.RowUpdate(lv, value => ((SchemaChange)value).Id))
                 {
-                    var item = new ListViewItem(change.Name ?? change.Path)
+                    foreach (var group in filtered.GroupBy(c => c.Table ?? string.Empty))
                     {
-                        Tag = change,
-                        Group = header,
-                        Checked = ticked.Contains(change.Id),
-                        ToolTipText = change.Note
-                    };
-                    item.SubItems.Add(change.Kind.ToString());
-                    item.SubItems.Add(StateText(change));
-                    item.SubItems.Add(change.Describe().Replace(Environment.NewLine, " "));
-                    item.ForeColor = ColorOf(change, deletesAllowed);
-                    if (deletesAllowed && change.IsDelete)
-                    {
-                        item.Font = Look.Bold;
+                        var header = update.Group(group.Key, group.Key.Length == 0 ? "Solution, choices and many-to-many" : group.Key);
+                        foreach (var change in group)
+                        {
+                            var item = update.Row(change, header, change.Name ?? change.Path,
+                                change.Kind.ToString(), StateText(change), change.Describe().Replace(Environment.NewLine, " "));
+                            item.Checked = ticked.Contains(change.Id);
+                            item.ToolTipText = change.Note;
+                            item.ForeColor = ColorOf(change, deletesAllowed);
+                            item.Font = deletesAllowed && change.IsDelete ? Look.Bold : lv.Font;
+                        }
                     }
-
-                    lv.Items.Add(item);
                 }
             }
-
-            lv.EndUpdate();
-            filling = false;
+            finally { filling = false; }
             ShowDetails();
         }
 

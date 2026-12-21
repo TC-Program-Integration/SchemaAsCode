@@ -228,7 +228,8 @@ namespace SchemaAsCode
             txtSearch = new TextBox { Width = Look.Px(210), Font = Look.Body, BackColor = Look.Surface, ForeColor = Look.Ink };
             Native.StyleInput(txtSearch);
             Cue.Set(txtSearch, "Filter by name, table, state...");
-            txtSearch.TextChanged += (s, e) => FillList();
+            var searchUpdate = new XrmTools.UI.DebouncedAction(this, FillList);
+            txtSearch.TextChanged += (s, e) => searchUpdate.Schedule(txtSearch.Text.Length == 0);
             tips.SetToolTip(txtSearch, "Filter rows by component name, table, kind, or note");
 
             chkShowSame = new CheckBox
