@@ -209,6 +209,44 @@ namespace SchemaChecks
                 var delJson = JObject.Parse(((StringWriter)delUi.Output).ToString().Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries).Last());
                 Check(delAllowCode == 0 && delUi.ConfirmWithTextExpected.Contains("MinimalDev") && delJson["Applied"]?.Value<int>() == 1,
                     "CLI push with --allow-deletes=true requires MinimalDev typed confirmation (not blank ConnectionName)");
+
+                // 6. A delete is never ticked by default: --include ticks it by name, headless
+                var colsLeft = (JArray)reducedJ["tables"][0]["columns"];
+                var dropped = colsLeft[colsLeft.Count - 1]["logicalName"].ToString();
+                colsLeft.RemoveAt(colsLeft.Count - 1);
+                File.WriteAllText(reducedPath, reducedJ.ToString());
+                Func<string, TestCliInteraction> headless = include => new TestCliInteraction
+                {
+                    NonInteractive = true,
+                    AutoConfirm = true,
+                    OutputFormat = CliOutputFormat.Json,
+                    OnConfirmWithText = expected => true
+                };
+                Func<string, TestCliInteraction, int> run = (include, ui) =>
+                {
+                    var options = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) { ["r"] = repo, ["allow-deletes"] = "true" };
+                    if (include != null) options["include"] = include;
+                    return SchemaAsCodeCliWorkflow.ExecuteAsync(new CliExecutionContext
+                    {
+                        Command = "push",
+                        Service = env.Service,
+                        ConnectionDetail = detail,
+                        JsonOutput = true,
+                        NonInteractive = true,
+                        AutoConfirm = true,
+                        OutputFormat = CliOutputFormat.Json,
+                        Options = options,
+                        Interaction = ui
+                    }, CancellationToken.None).GetAwaiter().GetResult();
+                };
+                var plainUi = headless(null);
+                run(null, plainUi);
+                var plainOut = ((StringWriter)plainUi.Output).ToString();
+                Check(!plainOut.Contains("\"Applied\":1"), "CLI push without --include leaves the delete unticked");
+                var includeUi = headless(dropped);
+                var includeCode = run(dropped.ToUpperInvariant(), includeUi);
+                var includeJson = JObject.Parse(((StringWriter)includeUi.Output).ToString().Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries).Last());
+                Check(includeCode == 0 && includeJson["Applied"]?.Value<int>() == 1, "CLI push --include ticks the named delete (any case)");
             }
             finally
             {

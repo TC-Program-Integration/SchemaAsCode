@@ -53,11 +53,15 @@ A 4-step guided flow walks through the work (**Get schema → Check → Review �
 Run `xtb run schema-as-code` using the `TC-Program-Integration/XrmToolBox` fork CLI host (omit the subcommand to run `validate` by default, or use the interactive CLI menu):
 - `validate` (`--repo`/`-r`, default `.`): offline validation of `dist/schema.json`.
 - `scan` (alias `plan`, `--repo`/`-r`): scan `dist/schema.json` against the connected Dataverse environment.
-- `push` (alias `apply`, `--repo`/`-r`, `--allow-deletes`/`-d`, `--env-type dev|prod`): review, confirm, and push schema changes to a dev/test environment (with pre-apply drift re-scan).
+- `push` (alias `apply`, `--repo`/`-r`, `--allow-deletes`/`-d`, `--include "a;b"`, `--env-type dev|prod`): review, confirm, and push schema changes to a dev/test environment (with pre-apply drift re-scan).
 
 Supports `--json` output and `--non-interactive` fail-closed safety guards (exit codes: `0` success, `1` error/failed apply, `2` invalid command or option, `4` not connected, `5` blocked production/unclassified environment or disabled deletes, `130` cancelled).
 
 ## What's new
+
+### 0.6.0
+
+- **CLI `push --include`**: also ticks the changes named (by name or path, separated by semicolons), so an Adopt or a delete, never ticked by default, can be pushed headless. Deletes still need `--allow-deletes` and the typed confirmation (`--confirm-text`).
 
 ### 0.5.3
 - **NuGet.org & Tool Library packaging**: embedded 80×80 plugin icon (`assets/icon.png`), added Tool Library `.nuspec` metadata (`owners`, `iconUrl`, `summary`, `releaseNotes`, `copyright`), and enabled automated NuGet.org Trusted Publishing.

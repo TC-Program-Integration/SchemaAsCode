@@ -55,6 +55,7 @@ namespace SchemaAsCode
                     {
                         new CliOptionDescriptor { Name = "repo", ShortName = "r", Description = "Path to repo or dist folder", ValueName = "dir", DefaultValue = "." },
                         new CliOptionDescriptor { Name = "allow-deletes", ShortName = "d", Description = "Allow table/column deletions on this dev/test environment", IsFlag = true },
+                        new CliOptionDescriptor { Name = "include", Description = "Also tick these changes, by name or path, separated by semicolons (for an Adopt or a delete, which are never ticked by default)", ValueName = "names" },
                         new CliOptionDescriptor { Name = "env-type", Description = "Classify environment when running non-interactively (dev|prod)", ValueName = "dev|prod" }
                     },
                     Examples = new[] { "xtb run schema-as-code -c MyDevOrg -- push --repo C:\\repo" }
@@ -417,12 +418,13 @@ namespace SchemaAsCode
                 return 0;
             }
 
+            var included = IncludedNames(context);
             var choices = actionable.Select(c => new CliChoice<SchemaChange>
             {
                 Label = $"{c.Kind} {c.Name ?? c.Path}",
                 Description = $"{c.State}: {c.Describe()}",
                 Value = c,
-                IsSelected = c.TickedByDefault,
+                IsSelected = c.TickedByDefault || (c.CanTick && IsIncluded(included, c)),
                 Disabled = !c.CanTick,
                 DisabledReason = c.Note
             }).ToList();
@@ -572,6 +574,29 @@ namespace SchemaAsCode
             }
             enabled = context.GetFlag(longName, shortName);
             return true;
+        }
+
+        /// <summary>
+        /// The names of --include, compared without case, or null when the option isn't given
+        /// </summary>
+        private static HashSet<string> IncludedNames(CliExecutionContext context)
+        {
+            var value = context.GetOption("include");
+            if (string.IsNullOrWhiteSpace(value)) return null;
+            return new HashSet<string>(
+                value.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries).Select(n => n.Trim()).Where(n => n.Length > 0),
+                StringComparer.OrdinalIgnoreCase);
+        }
+
+        /// <summary>
+        /// True when --include names this change: its name, its path, or its label ("Adopt name")
+        /// </summary>
+        private static bool IsIncluded(HashSet<string> included, SchemaChange change)
+        {
+            if (included == null) return false;
+            return (change.Name != null && included.Contains(change.Name))
+                || (change.Path != null && included.Contains(change.Path))
+                || included.Contains($"{change.Kind} {change.Name ?? change.Path}");
         }
     }
 }
